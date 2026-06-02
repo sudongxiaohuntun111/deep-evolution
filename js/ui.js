@@ -137,12 +137,17 @@ class UIManager {
     };
 
     // Bottom hint
-    ctx.fillStyle = 'rgba(100, 140, 180, 0.4)';
+    const isTouchDevice = !!((window.matchMedia && window.matchMedia('(pointer: coarse)').matches) || navigator.maxTouchPoints > 0);
+    ctx.fillStyle = 'rgba(100, 140, 180, 0.55)';
     ctx.font = '13px Arial, "PingFang SC"';
-    ctx.fillText('键盘 WASD / 方向键移动 · 鼠标跟随 · 触屏拖拽', this.w / 2, this.h - 30);
-
-    // Operations hint
-    ctx.fillText('Shift 加速冲刺', this.w / 2, this.h - 10);
+    ctx.textAlign = 'center';
+    if (isTouchDevice) {
+      ctx.fillText('📱 左下摇杆移动 · 右下按钮冲刺/技能', this.w / 2, this.h - 30);
+      ctx.fillText('👆 先点开始，再进海里追猎', this.w / 2, this.h - 10);
+    } else {
+      ctx.fillText('键盘 WASD / 方向键移动 · 鼠标跟随 · 触屏拖拽', this.w / 2, this.h - 30);
+      ctx.fillText('Shift 加速冲刺', this.w / 2, this.h - 10);
+    }
   }
 
   // ---- HUD ----

@@ -348,6 +348,22 @@ class ParticleSystem {
         this.particles.splice(i, 1);
       }
     }
+    // 容量限制：超出上限时从最老的粒子开始清除
+    this._enforceCap();
+  }
+
+  // 粒子容量限制（M-3 修复）
+  _enforceCap() {
+    const maxParticles = CONFIG.MAX_PARTICLES || 600;
+    while (this.particles.length > maxParticles) {
+      // 优先清除非文字粒子（保留分数弹出等UI文字）
+      const idx = this.particles.findIndex(p => !p.text);
+      if (idx >= 0) {
+        this.particles.splice(idx, 1);
+      } else {
+        this.particles.shift();
+      }
+    }
   }
 
   draw(ctx, cameraX, cameraY) {

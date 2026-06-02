@@ -5,6 +5,7 @@ const CONFIG = {
   HEIGHT: 750,
   FPS: 60,
   GRAVITY: 0,
+  MAX_PARTICLES: 700,
 };
 
 // ==================== 难度配置 ====================

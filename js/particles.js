@@ -354,8 +354,8 @@ class ParticleSystem {
 
   // 粒子容量限制（M-3 修复）
   _enforceCap() {
-    const MAX_PARTICLES = 600; // 上限防止低端设备掉帧
-    while (this.particles.length > MAX_PARTICLES) {
+    const maxParticles = CONFIG.MAX_PARTICLES || 600;
+    while (this.particles.length > maxParticles) {
       // 优先清除非文字粒子（保留分数弹出等UI文字）
       const idx = this.particles.findIndex(p => !p.text);
       if (idx >= 0) {
